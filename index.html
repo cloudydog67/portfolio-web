@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cloudy's pixel-themed portfolio featuring Tech projects, Art + Craft works, a dynamic time-of-day sky, and a cozy Cloudy Drift mini-game."
+    />
+    <meta name="theme-color" content="#0e1638" />
+    <title>Cloudy · Pixel Sky Portfolio</title>
+
+    <!-- Crisp pixel fonts with instant swap fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Full-viewport low-res crisp pixel sky canvas -->
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Sticky Pixel HUD -->
+    <header class="hud-header">
+      <div class="container hud-inner">
+        <a href="#top" class="brand" aria-label="Cloudy home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">CLOUDY</span>
+          <span class="brand-tag">.px</span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+          <a href="#tech" class="nav-link">Tech</a>
+          <a href="#art" class="nav-link">Art+Craft</a>
+          <a href="#game" class="nav-link">Mini Game</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="hud-actions">
+          <button
+            type="button"
+            id="eco-toggle"
+            class="pixel-chip"
+            title="Toggle background sky motion for battery saving"
+            aria-pressed="false"
+          >
+            FX:ON
+          </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="pixel-chip menu-toggle"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            aria-label="Toggle navigation menu"
+          >
+            MENU
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Sky Time-of-Day Switcher Strip -->
+      <div class="sky-bar">
+        <div class="container sky-bar-inner">
+          <div class="clock-readout">
+            <span class="status-led" aria-hidden="true"></span>
+            <span id="live-clock">--:--</span>
+            <span class="divider">·</span>
+            <span id="sky-label">Night Sky</span>
+          </div>
+
+          <div class="time-pills" role="group" aria-label="Sky time of day">
+            <button type="button" class="time-pill active" data-sky-mode="auto">Auto</button>
+            <button type="button" class="time-pill" data-sky-mode="dawn">Dawn</button>
+            <button type="button" class="time-pill" data-sky-mode="day">Day</button>
+            <button type="button" class="time-pill" data-sky-mode="dusk">Dusk</button>
+            <button type="button" class="time-pill" data-sky-mode="night">Night</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="site-main">
+      <!-- HERO SECTION -->
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="pixel-window hero-card reveal">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="wdot wdot-1"></span>
+              <span class="wdot wdot-2"></span>
+              <span class="wdot wdot-3"></span>
+            </div>
+            <span class="window-title">SKY_STATION.EXE</span>
+            <span class="window-badge" id="hero-greeting">Starry night</span>
+          </div>
+
+          <div class="hero-body">
+            <div class="hero-mascot-wrap">
+              <button
+                type="button"
+                id="mascot-btn"
+                class="mascot-stage"
+                aria-label="Pet Cloudy the pixel pup"
+                title="Tap me!"
+              >
+                <canvas id="mascot-canvas" width="32" height="32"></canvas>
+              </button>
+              <div class="speech-bubble" id="mascot-speech" aria-live="polite">
+                Tap the sky for stars! ✨
+              </div>
+            </div>
+
+            <div class="hero-copy">
+              <p class="eyebrow">@<span id="profile-handle">cloudydog67</span></p>
+              <h1 id="hero-title" class="hero-title">
+                Hi, I'm <span id="profile-name">Cloudy</span><span class="cursor-blink" aria-hidden="true">_</span>
+              </h1>
+              <p class="hero-tagline" id="profile-tagline"></p>
+              <p class="hero-bio" id="profile-bio"></p>
+
+              <div class="hero-cta">
+                <a href="#tech" class="pixel-btn pixel-btn-primary">Tech Works</a>
+                <a href="#art" class="pixel-btn pixel-btn-accent">Art + Craft</a>
+                <a href="#game" class="pixel-btn pixel-btn-ghost">Play Game ▶</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECH SECTION -->
+      <section id="tech" class="section container" aria-labelledby="tech-heading">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">LEVEL 01 // CODE &amp; BUILD</p>
+            <h2 id="tech-heading" class="section-title">Tech Lab</h2>
+          </div>
+
+          <div class="filter-bar" id="tech-filters" role="group" aria-label="Filter tech projects">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="web">Web</button>
+            <button type="button" class="filter-btn" data-filter="tool">Tools</button>
+            <button type="button" class="filter-btn" data-filter="app">Apps</button>
+          </div>
+        </div>
+
+        <!-- Skill Inventory Strip -->
+        <div class="pixel-window skills-panel reveal">
+          <div class="window-bar">
+            <span class="window-title">TOOLKIT_STATS.DAT</span>
+            <span class="window-badge">MOBILE-FIRST</span>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+
+        <!-- Tech Cards Grid -->
+        <div class="card-grid tech-grid" id="tech-grid"></div>
+      </section>
+
+      <!-- ART + CRAFT SECTION -->
+      <section id="art" class="section container" aria-labelledby="art-heading">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">LEVEL 02 // STUDIO &amp; HANDS</p>
+            <h2 id="art-heading" class="section-title">Art + Craft</h2>
+          </div>
+
+          <div class="filter-bar" id="art-filters" role="group" aria-label="Filter art and craft works">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="pixel">Pixel Art</button>
+            <button type="button" class="filter-btn" data-filter="craft">Crafts</button>
+            <button type="button" class="filter-btn" data-filter="illustration">Studies</button>
+          </div>
+        </div>
+
+        <div class="card-grid art-grid" id="art-grid"></div>
+      </section>
+
+      <!-- MINI GAME SECTION -->
+      <section id="game" class="section container" aria-labelledby="game-heading">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">BONUS STAGE // ARCADE</p>
+            <h2 id="game-heading" class="section-title">Cloudy Drift</h2>
+          </div>
+          <p class="section-note">Catch glowing night lights &amp; dodge storm clouds!</p>
+        </div>
+
+        <div class="pixel-window game-cabinet reveal">
+          <div class="window-bar">
+            <div class="game-hud-stats">
+              <span>SCORE <strong id="game-score">0</strong></span>
+              <span>BEST <strong id="game-best">0</strong></span>
+              <span class="combo-pill" id="game-combo" hidden>x1</span>
+            </div>
+
+            <div class="game-hud-controls">
+              <button type="button" id="game-sfx-btn" class="pixel-chip" aria-pressed="true">
+                SFX:ON
+              </button>
+              <button type="button" id="game-pause-btn" class="pixel-chip">
+                PAUSE
+              </button>
+            </div>
+          </div>
+
+          <div class="game-stage-wrap">
+            <canvas
+              id="game-canvas"
+              width="320"
+              height="200"
+              aria-label="Cloudy Drift pixel mini game"
+            ></canvas>
+
+            <!-- Start / Game Over Overlay -->
+            <div class="game-overlay" id="game-overlay">
+              <h3 class="overlay-title" id="overlay-title">CLOUDY DRIFT</h3>
+              <p class="overlay-sub" id="overlay-sub">
+                Hold tap / Space to float up. Collect starlight &amp; golden lanterns!
+              </p>
+              <button type="button" id="game-start-btn" class="pixel-btn pixel-btn-primary">
+                START FLIGHT ▶
+              </button>
+            </div>
+          </div>
+
+          <div class="game-footer-controls">
+            <button
+              type="button"
+              id="mobile-boost-btn"
+              class="pixel-btn pixel-btn-accent boost-btn"
+            >
+              ▲ HOLD TO FLOAT UP ▲
+            </button>
+            <p class="game-hint">
+              Desktop: <strong>Space / ↑ / Click</strong> · Phone: <strong>Tap &amp; Hold Sky or Button</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / FOOTER -->
+      <section id="contact" class="section container" aria-labelledby="contact-heading">
+        <div class="pixel-window contact-card reveal">
+          <div class="window-bar">
+            <span class="window-title">SKY_MAIL.TXT</span>
+            <span class="window-badge">OPEN TO COLLAB</span>
+          </div>
+          <div class="contact-body">
+            <div>
+              <h2 id="contact-heading" class="contact-title">Say hello under the clouds</h2>
+              <p class="contact-copy">
+                Want to collaborate on a cozy web project, trade pixel art tips, or chat about crafts? Send a message anytime!
+              </p>
+            </div>
+            <div class="contact-links">
+              <a
+                id="github-link"
+                href="https://github.com/cloudydog67"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pixel-btn pixel-btn-primary"
+              >
+                GitHub ↗
+              </a>
+              <a
+                id="email-link"
+                href="mailto:cloudydog6@gmail.com"
+                class="pixel-btn pixel-btn-ghost"
+              >
+                Email Me ✉
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <p>
+        Handcrafted with crisp pixels &amp; zero bloat · Sky syncs automatically to your local time.
+      </p>
+    </footer>
+
+    <!-- INSPECT MODAL (Tech & Art+Craft details) -->
+    <div class="modal-backdrop" id="item-modal" hidden>
+      <div
+        class="pixel-window modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <div class="window-bar">
+          <span class="window-title" id="modal-kicker">INSPECT.DAT</span>
+          <button
+            type="button"
+            class="pixel-chip"
+            id="modal-close"
+            aria-label="Close details dialog"
+          >
+            ✕ CLOSE
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-art-frame">
+            <canvas id="modal-canvas" width="64" height="40"></canvas>
+          </div>
+          <div class="modal-meta">
+            <p class="modal-subtitle" id="modal-subtitle"></p>
+            <h3 class="modal-title" id="modal-title"></h3>
+            <p class="modal-desc" id="modal-desc"></p>
+            <div class="tag-list" id="modal-tags"></div>
+            <div class="modal-actions" id="modal-actions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
